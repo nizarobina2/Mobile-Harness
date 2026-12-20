@@ -384,6 +384,8 @@ class BackupManager(
             ".claude",
             ".claude.json",
             ".gemini/antigravity-cli/antigravity-oauth-token",
+            ".gemini/antigravity-cli/antigravity-oauth-token-unified",
+            ".gemini/antigravity-cli/antigravity-oauth-token-unified-session",
             ".bashrc",
             ".profile",
             ".npmrc",

@@ -32,6 +32,9 @@ import org.json.JSONObject
 internal fun isBelowAntigravityMinimum(version: String): Boolean =
     isVersionNewer(RuntimeInstaller.AGY_MINIMUM_VERSION, version)
 
+internal fun supportsDedicatedAntigravityLogin(version: String): Boolean =
+    version.isNotBlank() && !isVersionNewer("1.5.28", version)
+
 private fun isVersionNewer(candidate: String, current: String): Boolean {
     fun parts(value: String) = Regex("\\d+").findAll(value).map { it.value.toIntOrNull() ?: 0 }.toList()
     val left = parts(candidate)
