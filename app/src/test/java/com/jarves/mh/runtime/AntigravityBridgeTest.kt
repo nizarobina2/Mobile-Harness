@@ -102,6 +102,22 @@ class AntigravityBridgeTest {
     }
 
     @Test
+    fun `extracts URL from dedicated headless login output`() {
+        val output = """
+            Open this URL in a browser to sign in with Google:
+
+              https://accounts.google.com/o/oauth2/auth?access_type=offline&client_id=example.apps.googleusercontent.com&code_challenge=challenge&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fantigravity.google%2Foauth-callback&response_type=code&state=headless-state
+
+            Paste the authorization code (or full callback URL) and press Enter:
+        """.trimIndent()
+
+        assertEquals(
+            "https://accounts.google.com/o/oauth2/auth?access_type=offline&client_id=example.apps.googleusercontent.com&code_challenge=challenge&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fantigravity.google%2Foauth-callback&response_type=code&state=headless-state",
+            extractGoogleOAuthUrl(output),
+        )
+    }
+
+    @Test
     fun `oauth url excludes terminal labels appended after state`() {
         val output = """
             https://accounts.google.com/o/oauth2/auth?access_type=offline&client_id=client.apps.googleusercontent.com&code_chall
