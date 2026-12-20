@@ -18,6 +18,36 @@ class AntigravitySignInFixesTest {
     }
 
     @Test
+    fun `dedicated login requires the CLI version that provides it`() {
+        assertFalse(supportsDedicatedAntigravityLogin("1.5.20"))
+        assertFalse(supportsDedicatedAntigravityLogin("1.5.27"))
+        assertTrue(supportsDedicatedAntigravityLogin("1.5.28"))
+        assertTrue(supportsDedicatedAntigravityLogin("1.6.1"))
+        assertFalse(supportsDedicatedAntigravityLogin(""))
+    }
+
+    @Test
+    fun `current Google login menu label is accepted`() {
+        assertTrue(isGoogleLoginMenu("Select login method:\n> 1. Continue with Google"))
+        assertTrue(isGoogleLoginMenu("Select login method:\n> 1. Google OAuth"))
+        assertFalse(isGoogleLoginMenu("Select login method:\n> 1. Use enterprise SSO"))
+    }
+
+    @Test
+    fun `dedicated login output recognizes success and failure`() {
+        assertTrue(isDedicatedSignInScreen("Authentication successful! You can close this window."))
+        assertTrue(isDedicatedSignInScreen("Signed in as someone@example.com."))
+        assertFalse(isDedicatedSignInScreen("Error: not signed in; run 'agy login' to sign in"))
+        assertTrue(isDedicatedLoginError("Error: token exchange failed: oauth2: invalid_grant"))
+        assertTrue(isDedicatedLoginError("Error: login cancelled: no authorization code was entered"))
+    }
+
+    @Test
+    fun `plan picker is tracked as account setup`() {
+        assertTrue(latestLicensePrompt("Select a plan:\n> Free tier") >= 0)
+    }
+
+    @Test
     fun `license picker listing Google AI Pro is not a finished sign-in`() {
         val screen = "Antigravity CLI\nLicenses are provided by your organisation admin.\n" +
             "Select available license:\n> Google AI Pro (my-project)\n  Free tier"
